@@ -1,0 +1,911 @@
+<!--
+  ╔═══════════════════════════════════════════════════════════╗
+  ║                                                           ║
+  ║   ███████  █████  ██     ██ ██████   █████  ███████       ║
+  ║   ██      ██   ██ ██     ██ ██   ██ ██   ██    ███        ║
+  ║   ███████ ███████ ██  █  ██ ██████  ███████   ███         ║
+  ║        ██ ██   ██ ██ ███ ██ ██   ██ ██   ██  ███          ║
+  ║   ███████ ██   ██  ███ ███  ██   ██ ██   ██ ███████       ║
+  ║                                                           ║
+  ║   Hi curious developer 👋                                 ║
+  ║   Built with vanilla HTML, CSS & JS — no frameworks.      ║
+  ║   Type "hire" anywhere for a surprise.                    ║
+  ║   Press Ctrl+K / ⌘K for the command palette.              ║
+  ║   Press ` (backtick) for a hidden terminal.               ║
+  ║                                                           ║
+  ║   Source: github.com/Shehabul-Islam-Sawraz                ║
+  ╚═══════════════════════════════════════════════════════════╝
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shehabul Islam Sawraz | Software Engineer &amp; Researcher</title>
+  <meta name="description" content="Personal portfolio of Shehabul Islam Sawraz — Software Engineer at Iron Software, CSE Graduate from BUET, interested in software performance, distributed systems, and software security research.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Shehabul Islam Sawraz | Software Engineer &amp; Researcher">
+  <meta property="og:description" content="Personal portfolio of Shehabul Islam Sawraz — Software Engineer at Iron Software, CSE Graduate from BUET, interested in software performance, distributed systems, and software security research.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sawraz-is.github.io/assets/images/hero-photo.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/palettes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Favicon — hero photo -->
+  <link rel="icon" href="assets/images/hero-photo.jpg">
+
+  <!-- Palette + theme init in <head> to prevent flash -->
+  <script src="palette-config.js"></script>
+  <script>
+    (function(){
+      var p = localStorage.getItem('palette');
+      document.documentElement.setAttribute('data-palette', p || window.DEFAULT_PALETTE || 'steel-blue');
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      else if (window.matchMedia('(prefers-color-scheme:dark)').matches) document.documentElement.setAttribute('data-theme','dark');
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Fallback for JS-disabled browsers -->
+  <noscript>
+    <style>
+      .fade-up { opacity: 1 !important; transform: none !important; }
+      .skill-pill { opacity: 1 !important; transform: none !important; }
+      .typewriter-text::after { content: 'Software Engineer'; }
+      #scroll-progress, .back-to-top, #confetti-canvas { display: none !important; }
+    </style>
+  </noscript>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#hero" class="nav-logo">Sawraz</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-sun icon-sun"></i>
+        <i class="fa-solid fa-moon icon-moon"></i>
+      </button>
+      <button class="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="nav-overlay"></div>
+  <div class="nav-drawer">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#research">Research</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <!-- Reactive particle canvas injected by js/particles.js -->
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-status">
+            <span class="status-dot"></span>
+            Currently at Iron Software
+          </div>
+          <h1>Hi, I'm <span class="name-highlight">Shehabul Islam Sawraz</span></h1>
+          <div class="typewriter-wrapper">
+            <span id="typewriter" class="typewriter-text"></span>
+          </div>
+          <p class="hero-tagline">CSE Graduate from BUET &middot; Software Performance &middot; Distributed Systems &middot; Open to Opportunities</p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-code"></i> View My Work</a>
+            <a href="assets/Shehabul_Islam_Sawraz_CV.pdf" class="btn btn-secondary" download><i class="fa-solid fa-download"></i> Download CV</a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://github.com/Shehabul-Islam-Sawraz" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/shehabul-islam-sawraz-ba03542ab/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="mailto:shehabulislamsawraz@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+        <!-- Developer at desk illustration -->
+        <div class="hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 500 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Desk -->
+            <rect x="80" y="310" width="340" height="12" rx="4" fill="var(--border)"/>
+            <!-- Desk legs -->
+            <rect x="110" y="322" width="8" height="70" rx="2" fill="var(--border)"/>
+            <rect x="382" y="322" width="8" height="70" rx="2" fill="var(--border)"/>
+            <!-- Monitor stand -->
+            <rect x="230" y="290" width="40" height="20" rx="2" fill="var(--text-muted)"/>
+            <rect x="215" y="305" width="70" height="6" rx="3" fill="var(--text-muted)"/>
+            <!-- Monitor -->
+            <rect x="145" y="155" width="210" height="140" rx="10" fill="var(--bg-card)" stroke="var(--border)" stroke-width="3"/>
+            <!-- Screen content — code lines -->
+            <rect x="165" y="178" width="80" height="4" rx="2" fill="var(--accent)" opacity="0.7"/>
+            <rect x="165" y="192" width="120" height="4" rx="2" fill="var(--text-muted)" opacity="0.4"/>
+            <rect x="175" y="206" width="100" height="4" rx="2" fill="var(--accent)" opacity="0.4"/>
+            <rect x="175" y="220" width="60" height="4" rx="2" fill="var(--text-muted)" opacity="0.3"/>
+            <rect x="165" y="234" width="90" height="4" rx="2" fill="var(--accent)" opacity="0.5"/>
+            <rect x="175" y="248" width="130" height="4" rx="2" fill="var(--text-muted)" opacity="0.3"/>
+            <rect x="165" y="262" width="50" height="4" rx="2" fill="var(--accent)" opacity="0.6"/>
+            <!-- Screen glow -->
+            <rect x="148" y="158" width="204" height="134" rx="8" fill="var(--accent)" opacity="0.03"/>
+            <!-- Laptop (secondary) -->
+            <rect x="335" y="260" width="90" height="55" rx="5" fill="var(--bg-card)" stroke="var(--border)" stroke-width="2"/>
+            <rect x="345" y="270" width="40" height="3" rx="1.5" fill="var(--accent)" opacity="0.5"/>
+            <rect x="345" y="279" width="55" height="3" rx="1.5" fill="var(--text-muted)" opacity="0.3"/>
+            <rect x="345" y="288" width="35" height="3" rx="1.5" fill="var(--accent)" opacity="0.3"/>
+            <rect x="330" y="315" width="100" height="4" rx="2" fill="var(--border)"/>
+            <!-- Coffee mug -->
+            <rect x="90" y="280" width="28" height="30" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="2"/>
+            <path d="M118 290 C130 290 130 305 118 305" stroke="var(--border)" stroke-width="2" fill="none"/>
+            <!-- Steam -->
+            <path d="M100 275 Q103 265 100 255" stroke="var(--text-muted)" stroke-width="1.5" fill="none" opacity="0.3">
+              <animate attributeName="d" values="M100 275 Q103 265 100 255;M100 275 Q97 265 100 255;M100 275 Q103 265 100 255" dur="3s" repeatCount="indefinite"/>
+            </path>
+            <path d="M108 275 Q111 262 108 250" stroke="var(--text-muted)" stroke-width="1.5" fill="none" opacity="0.2">
+              <animate attributeName="d" values="M108 275 Q111 262 108 250;M108 275 Q105 262 108 250;M108 275 Q111 262 108 250" dur="3.5s" repeatCount="indefinite"/>
+            </path>
+            <!-- Person — head -->
+            <circle cx="250" cy="95" r="32" fill="var(--text-muted)" opacity="0.15"/>
+            <circle cx="250" cy="95" r="30" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="2" opacity="0.8"/>
+            <!-- Hair -->
+            <path d="M222 85 Q225 60 250 58 Q275 60 278 85" fill="var(--text-primary)" opacity="0.2" stroke="var(--text-primary)" stroke-width="1" stroke-opacity="0.1"/>
+            <!-- Glasses -->
+            <circle cx="240" cy="93" r="8" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="260" cy="93" r="8" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.6"/>
+            <line x1="248" y1="93" x2="252" y2="93" stroke="var(--accent)" stroke-width="1.5" opacity="0.6"/>
+            <!-- Body -->
+            <path d="M225 125 Q250 135 275 125 L280 200 Q250 210 220 200 Z" fill="var(--accent)" opacity="0.12" stroke="var(--accent)" stroke-width="1.5" stroke-opacity="0.3"/>
+            <!-- Arms reaching to keyboard -->
+            <path d="M220 160 Q190 200 200 280 Q205 300 210 310" stroke="var(--accent)" stroke-width="2" fill="none" opacity="0.25"/>
+            <path d="M280 160 Q310 200 300 280 Q295 300 290 310" stroke="var(--accent)" stroke-width="2" fill="none" opacity="0.25"/>
+            <!-- Keyboard -->
+            <rect x="195" y="315" width="110" height="6" rx="3" fill="var(--text-muted)" opacity="0.3"/>
+            <!-- Floating code symbols -->
+            <text x="60" y="200" font-family="monospace" font-size="14" fill="var(--accent)" opacity="0.15">&lt;/&gt;</text>
+            <text x="420" y="180" font-family="monospace" font-size="12" fill="var(--accent)" opacity="0.12">{ }</text>
+            <text x="440" y="230" font-family="monospace" font-size="11" fill="var(--accent)" opacity="0.1">01</text>
+            <text x="55" y="260" font-family="monospace" font-size="10" fill="var(--accent)" opacity="0.1">fn()</text>
+            <!-- Accent dots -->
+            <circle cx="70" cy="150" r="3" fill="var(--accent)" opacity="0.1"/>
+            <circle cx="440" cy="280" r="4" fill="var(--accent)" opacity="0.08"/>
+            <circle cx="460" cy="150" r="2.5" fill="var(--accent)" opacity="0.12"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <!-- Keyboard shortcut hints at bottom of hero -->
+    <div class="shortcut-hints" id="shortcut-hints">
+      <span class="shortcut-hint"><kbd>Ctrl</kbd>+<kbd>K</kbd> Command Palette</span>
+      <span class="shortcut-hint-divider"></span>
+      <span class="shortcut-hint"><kbd>`</kbd> Terminal</span>
+      <span class="shortcut-hint-divider"></span>
+      <span class="shortcut-hint">Type <kbd>hire</kbd> for a surprise</span>
+    </div>
+  </section>
+
+  <!-- ============ NOW ============ -->
+  <div class="now-strip fade-up">
+    <div class="container">
+      <div class="now-content">
+        <span class="now-label"><i class="fa-solid fa-signal"></i> Now</span>
+        <div class="now-marquee">
+          <div class="now-marquee-inner">
+            <!-- Items duplicated for seamless loop -->
+            <span class="now-item"><i class="fa-solid fa-briefcase"></i> Leading product legacy at Iron Software</span>
+            <span class="now-dot"></span>
+            <span class="now-item"><i class="fa-solid fa-flask"></i> Exploring software performance &amp; distributed systems research</span>
+            <span class="now-dot"></span>
+            <span class="now-item"><i class="fa-solid fa-shield-halved"></i> Deepening software security knowledge through real-world tooling</span>
+            <span class="now-dot"></span>
+            <span class="now-item"><i class="fa-solid fa-graduation-cap"></i> Preparing Masters applications &mdash; Fall 2026</span>
+            <span class="now-dot"></span>
+            <!-- Duplicate for seamless loop -->
+            <span class="now-item"><i class="fa-solid fa-briefcase"></i> Leading product legacy at Iron Software</span>
+            <span class="now-dot"></span>
+            <span class="now-item"><i class="fa-solid fa-flask"></i> Exploring software performance &amp; distributed systems research</span>
+            <span class="now-dot"></span>
+            <span class="now-item"><i class="fa-solid fa-shield-halved"></i> Deepening software security knowledge through real-world tooling</span>
+            <span class="now-dot"></span>
+            <span class="now-item"><i class="fa-solid fa-graduation-cap"></i> Preparing Masters applications &mdash; Fall 2026</span>
+            <span class="now-dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header fade-up">
+        <h2 class="section-title">About Me</h2>
+      </div>
+      <div class="about-grid fade-up">
+        <div class="about-avatar">
+          <img src="assets/images/about-photo.jpg" alt="Shehabul Islam Sawraz" loading="lazy">
+        </div>
+        <div class="about-text">
+          <p>I'm a Computer Science and Engineering graduate from Bangladesh University of Engineering and Technology (BUET), currently working as a Software Engineer at Iron Software. My work sits at the intersection of systems programming, software performance, and full-stack development. I enjoy digging into how software behaves under the hood, whether that's squeezing out memory gains, untangling rendering pipelines, or building tools that other engineers rely on. I also have a practical interest in software security, particularly around static analysis and secure software design. I'm actively looking into graduate research opportunities that let me go deeper on software engineering problems.</p>
+          <div class="about-chip">&#127891; Aspiring Masters Student in Software Engineering &mdash; Fall 2026</div>
+        </div>
+      </div>
+      <!-- Stat Cards -->
+      <div class="about-stats fade-up">
+        <div class="stat-card">
+          <span class="stat-number" data-count="2" data-suffix="+">0+</span>
+          <span class="stat-label">Years Industry Experience</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" data-count="1">0</span>
+          <span class="stat-label">IEEE Publication</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" data-count="11" data-suffix="+">0+</span>
+          <span class="stat-label">Projects Built</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" data-count="3">0</span>
+          <span class="stat-label">Companies Worked At</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-header fade-up">
+        <h2 class="section-title">Education</h2>
+      </div>
+      <div class="edu-cards">
+        <div class="edu-card fade-up">
+          <div class="edu-card-header">
+            <h3>Bangladesh University of Engineering and Technology (BUET)</h3>
+            <span class="edu-date">April 2019 &ndash; July 2024</span>
+          </div>
+          <p class="edu-degree">B.Sc in Computer Science and Engineering</p>
+          <span class="edu-grade">CGPA: 3.68 / 4.00</span>
+          <p class="edu-coursework"><strong>Relevant Coursework:</strong> Object-Oriented Programming, Data Structures &amp; Algorithms, Embedded Systems, Discrete Math, Linear Algebra, Calculus, Physics, Probability &amp; Statistics</p>
+        </div>
+        <div class="edu-card fade-up">
+          <div class="edu-card-header">
+            <h3>Dhaka College</h3>
+            <span class="edu-date">2016 &ndash; 2018</span>
+          </div>
+          <p class="edu-degree">Higher Secondary Certificate (H.S.C)</p>
+          <span class="edu-grade">GPA: 5.00 / 5.00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section" id="skills">
+    <div class="container reveal-slide-left">
+      <div class="section-header fade-up">
+        <h2 class="section-title">Technical Arsenal</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category fade-up" data-cat="languages">
+          <h3>Languages</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">C</span>
+            <span class="skill-pill">C++</span>
+            <span class="skill-pill">C#</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">TypeScript</span>
+            <span class="skill-pill">HTML</span>
+            <span class="skill-pill">CSS</span>
+            <span class="skill-pill">x86 Assembly</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">Bash</span>
+            <span class="skill-pill">LaTeX</span>
+          </div>
+        </div>
+        <div class="skill-category fade-up" data-cat="frameworks">
+          <h3>Frameworks &amp; Libraries</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">.NET</span>
+            <span class="skill-pill">Next.js</span>
+            <span class="skill-pill">React</span>
+            <span class="skill-pill">Express.js</span>
+            <span class="skill-pill">Django</span>
+            <span class="skill-pill">Redux</span>
+            <span class="skill-pill">Tailwind CSS</span>
+            <span class="skill-pill">Framer Motion</span>
+            <span class="skill-pill">OpenGL</span>
+            <span class="skill-pill">Unity</span>
+          </div>
+        </div>
+        <div class="skill-category fade-up" data-cat="databases">
+          <h3>ORMs &amp; Databases</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">PostgreSQL</span>
+            <span class="skill-pill">MySQL</span>
+            <span class="skill-pill">Oracle</span>
+            <span class="skill-pill">MongoDB</span>
+            <span class="skill-pill">Redis</span>
+            <span class="skill-pill">Prisma ORM</span>
+            <span class="skill-pill">Sequelize ORM</span>
+          </div>
+        </div>
+        <div class="skill-category fade-up" data-cat="cloud">
+          <h3>Cloud &amp; DevOps</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Azure Cloud</span>
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">WASM</span>
+            <span class="skill-pill">Git</span>
+          </div>
+        </div>
+        <div class="skill-category fade-up" data-cat="security">
+          <h3>Security &amp; Tools</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Wazuh</span>
+            <span class="skill-pill">Wireshark</span>
+            <span class="skill-pill">CodeQL</span>
+            <span class="skill-pill">Semgrep</span>
+            <span class="skill-pill">Autopsy</span>
+            <span class="skill-pill">NMap</span>
+            <span class="skill-pill">Cisco Packet Tracer</span>
+            <span class="skill-pill">NS-2</span>
+            <span class="skill-pill">DBeaver</span>
+            <span class="skill-pill">Navicat</span>
+          </div>
+        </div>
+        <div class="skill-category fade-up" data-cat="design">
+          <h3>Design</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Adobe Photoshop</span>
+            <span class="skill-pill">Adobe Illustrator</span>
+            <span class="skill-pill">MS Word</span>
+            <span class="skill-pill">MS PowerPoint</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-header fade-up">
+        <h2 class="section-title">Work Experience</h2>
+      </div>
+      <div class="timeline">
+
+        <!-- Iron Software -->
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-card-header">
+              <h3><a href="https://ironsoftware.com/" target="_blank" rel="noopener noreferrer">Iron Software</a></h3>
+            </div>
+
+            <!-- L2 Promotion -->
+            <div>
+              <span class="timeline-role">Software Engineer L2</span>
+              <p class="timeline-date">Feb 2026 &ndash; Present</p>
+              <ul>
+                <li>Leading the product legacy initiative, acting as the main bridge between engineering and customer support to triage reported issues and identify which ones actually need fixing versus which are usage gaps</li>
+                <li>Owning the end-to-end fix cycle for legacy bugs: scoping the problem, writing the patch, getting it reviewed, and shipping to production within tight SLAs</li>
+                <li>Redesigned HTML header/footer rendering with batch processing and warm tab reuse, cutting render time by 1.4x&ndash;5.5x and bringing memory usage down 5&ndash;15% on large PDFs</li>
+                <li>Compiled ZXing C++ barcode engine into WebAssembly and integrated with Blazor WebAssembly, enabling barcode encode/decode in browser-based and serverless environments</li>
+              </ul>
+            </div>
+
+            <!-- Original role -->
+            <div class="timeline-promotion">
+              <span class="timeline-role">Software Engineer</span>
+              <p class="timeline-date">May 2025 &ndash; Jan 2026</p>
+              <ul>
+                <li>Spearheaded in-memory multi-page TIFF conversion achieving 3.4x faster PDF processing and 95% lower memory usage, enabling scalable cloud and serverless deployments</li>
+                <li>Built an in-house PPTX-to-image conversion pipeline from scratch, cutting processing time by 40% and pushing rendering reliability above 90%</li>
+                <li>Engineered full PDF/UA accessibility compliance for HTML-to-PDF rendering, achieving 100% PAC and VeraPDF pass rate with tag tree processing 5&ndash;10x faster than before</li>
+                <li>Shipped a PDF digital signature verification pipeline handling the full trust chain: cert validation, revocation checks, weak algorithm flags, byte-range integrity, and multi-signature tampering detection</li>
+                <li>Extended OCR passport reading with full MRZ field parsing and best-effort Visual Inspection Zone extraction</li>
+              </ul>
+            </div>
+
+            <div class="tech-stack">
+              <span class="tech-chip">C#</span>
+              <span class="tech-chip">.NET</span>
+              <span class="tech-chip">Azure Cloud</span>
+              <span class="tech-chip">C++ Debugging</span>
+              <span class="tech-chip">Docker</span>
+              <span class="tech-chip">WASM</span>
+              <span class="tech-chip">Blazor</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- OpenRefactory -->
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-card-header">
+              <h3><a href="https://www.openrefactory.com/" target="_blank" rel="noopener noreferrer">OpenRefactory, Inc.</a></h3>
+              <span class="timeline-role">Software Security Engineer</span>
+            </div>
+            <p class="timeline-date">Aug 2024 &ndash; April 2025</p>
+            <ul>
+              <li>Contributed to the Intelligent Code Repair (iCR) product suite, improving bug detection and automated resolution workflows</li>
+              <!-- <li>Collaborated with Team Lead to integrate backend intelligence with user-facing components, ensuring seamless system performance and scalability</li> -->
+              <li>Designed and implemented backend architectures from scratch for Project Clean Beach and Triage Portal, managing package, release, and bug data for 1000+ open-source projects</li>
+              <li>Engineered SBOM analysis and CSV parsing tools to extract data on 500+ vulnerabilities, providing CVE details and secure release suggestions to development teams</li>
+              <li>Built internal CLI tools for cloud-to-database migration and SBOM normalization, improving data consistency and migration speed by 40%</li>
+              <li>Developed signed attestations generation with mutex/semaphore-based concurrency control for thread-safe verification of bug-free projects</li>
+              <li>Contributed to frontend design and optimization using React, enhancing UI responsiveness and interactivity by 30%</li>
+            </ul>
+            <div class="tech-stack">
+              <span class="tech-chip">Express.js</span>
+              <span class="tech-chip">ReactJS</span>
+              <span class="tech-chip">Vite</span>
+              <span class="tech-chip">Deno 2.0</span>
+              <span class="tech-chip">PostgreSQL</span>
+              <span class="tech-chip">Redis</span>
+              <span class="tech-chip">Prisma ORM</span>
+              <span class="tech-chip">MongoDB</span>
+              <span class="tech-chip">Docker</span>
+              <span class="tech-chip">Java</span>
+              <span class="tech-chip">CodeQL</span>
+              <span class="tech-chip">Semgrep</span>
+              <span class="tech-chip">Stripe</span>
+              <span class="tech-chip">Twilio</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Limbics AI -->
+        <div class="timeline-item fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-card-header">
+              <h3><a href="https://limbics.ai/" target="_blank" rel="noopener noreferrer">Limbics AI</a></h3>
+              <span class="timeline-role">Embedded Software Engineer Intern</span>
+            </div>
+            <p class="timeline-date">Jan 2024 &ndash; April 2024</p>
+            <ul>
+              <li>Established a master-slave IoT architecture using Raspberry Pi and ESP32 for structural health monitoring, integrating BMI160 sensors for precision data acquisition</li>
+              <li>Optimized power consumption through strategic sleep mode implementation and selection of low-power components</li>
+              <li>Enabled real-time data transmission to Azure Cloud IoT and initiated AI integration for predictive maintenance and anomaly detection</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section" id="projects">
+    <div class="container reveal-scale">
+      <div class="section-header fade-up">
+        <h2 class="section-title">Things I've Built</h2>
+      </div>
+      <div class="projects-grid">
+
+        <!-- Meetify -->
+        <div class="project-card fade-up" data-project='{"name":"Meetify – A Virtual Meeting Hub","year":"2025","desc":"A production-grade video conferencing platform built with Next.js 14 and TypeScript. Supports real-time meetings with screen sharing, session recording, participant controls (mute, grid layout, emoji reactions), and role-based secure authentication via Clerk. Features personalized rooms with unique shareable links, future meeting scheduling, recorded session playback, and a fully responsive cross-device UI — all powered by GetStream\u0027s real-time infrastructure.","tech":["Next.js","TypeScript","Clerk","GetStream","Tailwind CSS","ShadCN"],"github":"https://github.com/Shehabul-Islam-Sawraz/Meetify"}'>
+          <div class="project-card-header">
+            <h3><a href="https://github.com/Shehabul-Islam-Sawraz/Meetify" target="_blank" rel="noopener noreferrer">Meetify</a></h3>
+            <span class="project-year">2025</span>
+          </div>
+          <p class="project-desc">A production-grade video conferencing platform with real-time meetings, screen sharing, session recording, participant controls, and role-based auth via Clerk.</p>
+          <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-chip">Next.js</span>
+              <span class="tech-chip">TypeScript</span>
+              <span class="tech-chip">Clerk</span>
+              <span class="tech-chip">GetStream</span>
+            </div>
+            <a href="https://github.com/Shehabul-Islam-Sawraz/Meetify" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- ChaatNChat -->
+        <div class="project-card fade-up" data-project='{"name":"ChaatNChat","year":"2024","desc":"A full-stack real-time chat application enabling seamless private and group communication. Built on a Node.js/Express backend with Socket.IO for low-latency bidirectional messaging. Implements JWT-based authentication, Sequelize ORM with PostgreSQL for structured data, Redis for session caching, and Cloudinary for scalable media storage. Redux Toolkit ensures a performant, smooth frontend experience with optimistic UI updates.","tech":["Express.js","React","Socket.IO","PostgreSQL","Redux Toolkit","Sequelize","Redis","Multer","Cloudinary"],"github":"https://github.com/Shehabul-Islam-Sawraz/ChaatNChat"}'>
+          <div class="project-card-header">
+            <h3><a href="https://github.com/Shehabul-Islam-Sawraz/ChaatNChat" target="_blank" rel="noopener noreferrer">ChaatNChat</a></h3>
+            <span class="project-year">2024</span>
+          </div>
+          <p class="project-desc">Full-stack real-time chat app with Socket.IO for low-latency messaging, JWT auth, PostgreSQL, Redis caching, and Redux Toolkit.</p>
+          <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-chip">Express.js</span>
+              <span class="tech-chip">React</span>
+              <span class="tech-chip">Socket.IO</span>
+              <span class="tech-chip">PostgreSQL</span>
+            </div>
+            <a href="https://github.com/Shehabul-Islam-Sawraz/ChaatNChat" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- PicPred -->
+        <div class="project-card fade-up" data-project='{"name":"PicPred","year":"2024","desc":"An AI-powered image classification web app bridging a Django REST Framework backend with a React frontend. Leverages a Keras InceptionResNetV2 deep learning model for high-accuracy multi-class image prediction. Features a drag-and-drop image upload interface with loading spinners, instant prediction display, and a clean RESTful API architecture separating ML inference from the UI layer.","tech":["Django","React","TensorFlow","Keras","InceptionResNetV2","SQLite"],"github":"https://github.com/Shehabul-Islam-Sawraz/PicPred"}'>
+          <div class="project-card-header">
+            <h3><a href="https://github.com/Shehabul-Islam-Sawraz/PicPred" target="_blank" rel="noopener noreferrer">PicPred</a></h3>
+            <span class="project-year">2024</span>
+          </div>
+          <p class="project-desc">AI-powered image classification using Django REST + React with Keras InceptionResNetV2 for high-accuracy multi-class prediction.</p>
+          <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-chip">Django</span>
+              <span class="tech-chip">React</span>
+              <span class="tech-chip">TensorFlow</span>
+              <span class="tech-chip">Keras</span>
+            </div>
+            <a href="https://github.com/Shehabul-Islam-Sawraz/PicPred" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- Music Instruments Classification -->
+        <div class="project-card fade-up" data-project='{"name":"Music Instruments Classification","year":"2024","desc":"A deep learning pipeline for classifying musical instruments across 20 categories from raw audio recordings. Processes audio signals into Mel Spectrograms using Librosa, then feeds them into a custom ResNet-18-inspired architecture augmented with fully connected and activation layers. Rigorously trained and evaluated, achieving high classification accuracy — demonstrating the power of computer vision techniques applied to audio domains.","tech":["Python","Librosa","TensorFlow","Keras","ResNet-18","NumPy","Jupyter Notebook"],"github":"https://github.com/ehsankader16/CSE-472-ML_Project"}'>
+          <div class="project-card-header">
+            <h3><a href="https://github.com/ehsankader16/CSE-472-ML_Project" target="_blank" rel="noopener noreferrer">Music Instruments Classification</a></h3>
+            <span class="project-year">2024</span>
+          </div>
+          <p class="project-desc">Deep learning pipeline classifying 20 instrument categories from raw audio via Mel Spectrograms and a custom ResNet-18 architecture.</p>
+          <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-chip">Python</span>
+              <span class="tech-chip">TensorFlow</span>
+              <span class="tech-chip">Librosa</span>
+            </div>
+            <a href="https://github.com/ehsankader16/CSE-472-ML_Project" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- ParkedCar -->
+        <div class="project-card fade-up" data-project='{"name":"ParkedCar – Car Parking Rental Service","year":"2023","desc":"A collaborative mobile application that turns idle apartment parking spaces into a rental marketplace. Car owners can list their spots for hourly, daily, or monthly rental with flexible pricing. Built with an Express.js REST API, Sequelize ORM backed by PostgreSQL for transactional data integrity, and a clean HTML/CSS3 interface. Git-based team workflow ensured smooth parallel development across the team.","tech":["Java","Sequelize","Express.js","HTML","CSS3","PostgreSQL"],"github":"https://github.com/orgs/ParkedCar-Dev/repositories"}'>
+          <div class="project-card-header">
+            <h3><a href="https://github.com/orgs/ParkedCar-Dev/repositories" target="_blank" rel="noopener noreferrer">ParkedCar</a></h3>
+            <span class="project-year">2023</span>
+          </div>
+          <p class="project-desc">Mobile app turning idle apartment parking spaces into a rental marketplace with flexible hourly/daily/monthly pricing.</p>
+          <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-chip">Java</span>
+              <span class="tech-chip">Express.js</span>
+              <span class="tech-chip">PostgreSQL</span>
+            </div>
+            <a href="https://github.com/orgs/ParkedCar-Dev/repositories" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- YACC -->
+        <div class="project-card fade-up" data-project='{"name":"YACC – Yet Another Compiler Compiler","year":"2022","desc":"A fully functional compiler built from scratch, covering every phase of the compilation pipeline. Implements a symbol table manager, a lexical analyzer with Flex, a semantic analyzer with Bison for grammar parsing and type checking, and a final x86 assembly code generator. A deep dive into how languages are translated to machine code — one of the most technically rigorous academic projects in the CSE curriculum.","tech":["C","Flex","Bison","x86 Assembly"],"github":"https://github.com/Shehabul-Islam-Sawraz/CSE_310_Compiler_Sessional"}'>
+          <div class="project-card-header">
+            <h3><a href="https://github.com/Shehabul-Islam-Sawraz/CSE_310_Compiler_Sessional" target="_blank" rel="noopener noreferrer">YACC &ndash; Compiler Compiler</a></h3>
+            <span class="project-year">2022</span>
+          </div>
+          <p class="project-desc">Fully functional compiler from scratch: symbol table, Flex lexer, Bison parser with type checking, and x86 code generator.</p>
+          <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-chip">C</span>
+              <span class="tech-chip">Flex</span>
+              <span class="tech-chip">Bison</span>
+              <span class="tech-chip">x86 Assembly</span>
+            </div>
+            <a href="https://github.com/Shehabul-Islam-Sawraz/CSE_310_Compiler_Sessional" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- YAPG -->
+        <div class="project-card fade-up" data-project='{"name":"YAPG – Yet Another Pong Game","year":"2022","desc":"A hardware-level Pong game running entirely on an ATMega32 microcontroller — no OS, no framework. Players control paddles using Ultrasonic Sonar distance sensing, replacing conventional buttons for an immersive physical interaction. Haptic feedback via Vibration Motor, audio cues via Buzzer, and real-time game state rendered on an LED Matrix and LCD Display, all driven by hand-written embedded C.","tech":["ATMega32","Ultrasonic Sonar","Vibration Motor","Buzzer","LED Matrix","LCD Display","Embedded C"],"github":"https://github.com/Shehabul-Islam-Sawraz/YAPG-Yet_Another_Pong_Game"}'>
+          <div class="project-card-header">
+            <h3><a href="https://github.com/Shehabul-Islam-Sawraz/YAPG-Yet_Another_Pong_Game" target="_blank" rel="noopener noreferrer">YAPG &ndash; Pong Game</a></h3>
+            <span class="project-year">2022</span>
+          </div>
+          <p class="project-desc">Hardware-level Pong on ATMega32 &mdash; no OS. Ultrasonic Sonar paddle control, haptic feedback, and real-time LED Matrix rendering.</p>
+          <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-chip">ATMega32</span>
+              <span class="tech-chip">Embedded C</span>
+            </div>
+            <a href="https://github.com/Shehabul-Islam-Sawraz/YAPG-Yet_Another_Pong_Game" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- Chess -->
+        <div class="project-card fade-up" data-project='{"name":"Chess","year":"2021","desc":"A feature-complete chess game developed for the Intra BUET GameJam 2021. Implements full chess rules including special moves, check/checkmate detection, and advanced game strategies like Sodium Attack. Built with a responsive JavaFX GUI for smooth visual interaction and careful asynchronous task management to keep gameplay fluid under complex move calculations. Awarded as a standout GameJam submission.","tech":["Java","JavaFX GUI"],"github":"https://github.com/ezmata-101/Chess"}'>
+          <div class="project-card-header">
+            <h3><a href="https://github.com/ezmata-101/Chess" target="_blank" rel="noopener noreferrer">Chess</a></h3>
+            <span class="project-year">2021</span>
+          </div>
+          <p class="project-desc">Feature-complete chess game for BUET GameJam 2021 with full rules, checkmate detection, and async JavaFX GUI.</p>
+          <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-chip">Java</span>
+              <span class="tech-chip">JavaFX</span>
+            </div>
+            <a href="https://github.com/ezmata-101/Chess" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- eM-Client -->
+        <div class="project-card fade-up" data-project='{"name":"eM-Client","year":"2021","desc":"A desktop email client built entirely in Java, supporting sending and receiving emails with a clean JavaFX interface. Uses Java Networking to handle concurrent email sessions simultaneously — allowing users to manage multiple inboxes in parallel without UI freezes. A strong exercise in multi-threading, socket programming, and building polished desktop applications from scratch.","tech":["Java","JavaFX GUI","Java Networking"],"github":"https://github.com/Shehabul-Islam-Sawraz/eM-Client"}'>
+          <div class="project-card-header">
+            <h3><a href="https://github.com/Shehabul-Islam-Sawraz/eM-Client" target="_blank" rel="noopener noreferrer">eM-Client</a></h3>
+            <span class="project-year">2021</span>
+          </div>
+          <p class="project-desc">Desktop email client in Java with concurrent session handling via Java Networking and clean JavaFX interface.</p>
+          <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-chip">Java</span>
+              <span class="tech-chip">JavaFX</span>
+              <span class="tech-chip">Networking</span>
+            </div>
+            <a href="https://github.com/Shehabul-Islam-Sawraz/eM-Client" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- Hello Doctor -->
+        <div class="project-card fade-up" data-project='{"name":"Hello Doctor","year":"2021","desc":"An Android application bridging the communication gap between doctors and patients. Enables appointment scheduling, real-time messaging, and patient health monitoring within a single mobile interface. Backed by Firebase Storage for reliable cloud data persistence and built with Maven dependency management in Android Studio. Demonstrates practical integration of cloud APIs with mobile-first UX design.","tech":["Java","Maven","Android Studio","Firebase Storage","Git"],"github":"https://github.com/Shehabul-Islam-Sawraz/HelloDoctor"}'>
+          <div class="project-card-header">
+            <h3><a href="https://github.com/Shehabul-Islam-Sawraz/HelloDoctor" target="_blank" rel="noopener noreferrer">Hello Doctor</a></h3>
+            <span class="project-year">2021</span>
+          </div>
+          <p class="project-desc">Android app bridging doctor-patient communication with scheduling, messaging, and Firebase-backed health monitoring.</p>
+          <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-chip">Java</span>
+              <span class="tech-chip">Android</span>
+              <span class="tech-chip">Firebase</span>
+            </div>
+            <a href="https://github.com/Shehabul-Islam-Sawraz/HelloDoctor" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- RentaStay -->
+        <div class="project-card fade-up" data-project='{"name":"RentaStay","year":"2021","desc":"A full-featured Django web platform for room rental listings — users can browse available rooms by location or list their own properties. Integrates an Oracle database for robust relational data management. Built with a polished Bootstrap + jQuery frontend for a smooth browsing experience. Earned Honorable Mention as a standout Undergraduate Database Term Project for its clean architecture and real-world utility.","tech":["Python","Django","Oracle","HTML5","CSS3","Bootstrap","JavaScript","jQuery"],"github":"https://github.com/fardinanam/RentaStay"}'>
+          <div class="project-card-header">
+            <h3><a href="https://github.com/fardinanam/RentaStay" target="_blank" rel="noopener noreferrer">RentaStay</a></h3>
+            <span class="project-year">2021</span>
+          </div>
+          <p class="project-desc">Django room rental platform with Oracle DB, Bootstrap frontend. Honorable Mention as standout DB term project.</p>
+          <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-chip">Django</span>
+              <span class="tech-chip">Oracle</span>
+              <span class="tech-chip">Bootstrap</span>
+            </div>
+            <a href="https://github.com/fardinanam/RentaStay" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH & PUBLICATIONS ============ -->
+  <section class="section" id="research">
+    <div class="container reveal-slide-right">
+      <div class="section-header fade-up">
+        <h2 class="section-title">Research &amp; Publications</h2>
+      </div>
+      <div class="research-cards">
+        <div class="research-card fade-up">
+          <div class="research-card-icon"><i class="fa-solid fa-file-lines"></i></div>
+          <div class="research-card-body">
+            <span class="research-type">Publication</span>
+            <h3>Zero-shot Prompting for Code Complexity Prediction Using GitHub Copilot</h3>
+            <div class="research-detail">
+              <span class="research-detail-item"><i class="fa-solid fa-calendar"></i> 2023</span>
+              <span class="research-detail-item"><i class="fa-solid fa-building-columns"></i> IEEE/ACM NLBSE</span>
+            </div>
+            <p class="research-venue">2nd International Workshop on Natural Language-Based Software Engineering</p>
+            <p class="research-authors">Joanna Cecilia da Silva Santos, Mohammed Latif Siddiq, Abdus Samee, Sk Ruhul Azgor, Md. Asif Haider, <span class="me">Shehabul Islam Sawraz</span></p>
+            <a href="https://doi.org/10.1109/NLBSE59153.2023.00018" target="_blank" rel="noopener noreferrer" class="btn-paper"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Paper</a>
+          </div>
+        </div>
+        <div class="research-card fade-up">
+          <div class="research-card-icon"><i class="fa-solid fa-scroll"></i></div>
+          <div class="research-card-body">
+            <span class="research-type">Undergraduate Thesis</span>
+            <h3>Adaptive Duty Cycling Leveraging Heterogeneous Sleep Modes for Modbus-Based Wired IoT Systems</h3>
+            <div class="research-detail">
+              <span class="research-detail-item"><i class="fa-solid fa-calendar"></i> 2024</span>
+              <span class="research-detail-item"><i class="fa-solid fa-user-tie"></i> Dr. A. B. M. Alim Al Islam, Professor, BUET</span>
+            </div>
+            <ul>
+              <li>Formulated an innovative model applying duty cycling, typically used in wireless sensor networks, to energy-efficient wired networks in hostile industrial environments</li>
+              <li>Orchestrated a Master-Slave hierarchy with Reinforcement Learning-based adaptive duty cycling to optimize energy consumption and ensure robust performance</li>
+              <li>Conducted extensive testbed experiments demonstrating significant reductions in energy usage and enhanced data communication efficiency under extreme conditions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AFFILIATIONS & ACHIEVEMENTS ============ -->
+  <section class="section" id="achievements">
+    <div class="container">
+      <div class="section-header fade-up">
+        <h2 class="section-title">Affiliations &amp; Achievements</h2>
+      </div>
+      <div class="affil-grid">
+        <div class="affil-section fade-up">
+          <h3><i class="fa-solid fa-users"></i> Affiliations</h3>
+          <ul class="affil-list">
+            <li>
+              <span class="affil-icon">&#128737;&#65039;</span>
+              <div><span class="affil-year">2023&ndash;24:</span> President, BUET Cyber Security Club</div>
+            </li>
+            <li>
+              <span class="affil-icon">&#128421;&#65039;</span>
+              <div><span class="affil-year">2021&ndash;23:</span> Member, IEEE Computer Society BUET Student Branch Chapter</div>
+            </li>
+          </ul>
+        </div>
+        <div class="affil-section fade-up">
+          <h3><i class="fa-solid fa-trophy"></i> Major Achievements</h3>
+          <ul class="affil-list">
+            <li>
+              <span class="affil-icon">&#127942;</span>
+              <div><span class="affil-year">2024:</span> Problem Setter, Inter University Capture the Flag &mdash; BUET CSE FEST 2024</div>
+            </li>
+            <li>
+              <span class="affil-icon">&#127941;</span>
+              <div><span class="affil-year">2023:</span> Organizer &amp; Problem Setter, Inter University CTF &mdash; BUET CSE FEST 2023</div>
+            </li>
+            <li>
+              <span class="affil-icon">&#129351;</span>
+              <div><span class="affil-year">2020:</span> Winner (Tertiary Student Project Category), BASIS National ICT Awards</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header fade-up">
+        <h2 class="section-title">Get In Touch</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info fade-up">
+          <h3>Let's connect!</h3>
+          <p>Whether you have a question, a project idea, or just want to say hi &mdash; my inbox is always open. I'll do my best to get back to you promptly.</p>
+          <div class="contact-links">
+            <a href="mailto:shehabulislamsawraz@gmail.com" class="contact-link">
+              <i class="fa-solid fa-envelope"></i>
+              <span>shehabulislamsawraz@gmail.com</span>
+            </a>
+            <a href="https://github.com/Shehabul-Islam-Sawraz" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <i class="fa-brands fa-github"></i>
+              <span>Shehabul-Islam-Sawraz</span>
+            </a>
+            <a href="https://www.linkedin.com/in/shehabul-islam-sawraz-ba03542ab/" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <i class="fa-brands fa-linkedin-in"></i>
+              <span>shehabul-islam-sawraz</span>
+            </a>
+          </div>
+        </div>
+        <div class="fade-up">
+          <!-- Replace YOUR_FORM_ID with your Formspree endpoint from formspree.io -->
+          <form id="contact-form" class="contact-form" action="https://formspree.io/f/xvzdgqdy" method="POST">
+            <!-- Honeypot -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px;">
+            
+            <div class="form-group">
+              <input type="text" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+              <input type="text" name="subject" placeholder="Subject">
+            </div>
+            <div class="form-group">
+              <textarea name="message" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="btn-submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+          </form>
+          <div id="form-success" class="form-success">Thanks! I'll get back to you soon &#127881;</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECT DETAIL MODAL ============ -->
+  <div class="modal-overlay" id="project-modal">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h3></h3>
+        <span class="modal-year"></span>
+      </div>
+      <p class="modal-desc"></p>
+      <div class="modal-tech"></div>
+      <div class="modal-links">
+        <a href="#" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> View on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-socials">
+        <a href="https://github.com/Shehabul-Islam-Sawraz" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/shehabul-islam-sawraz-ba03542ab/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="mailto:shehabulislamsawraz@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <p class="footer-text">Designed &amp; Built by Shehabul Islam Sawraz &middot; 2026</p>
+      <p class="footer-secrets">&#129370; 4 secrets hidden in this site. Can you find them all?</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Modular Scripts -->
+  <script src="js/loader.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/typewriter.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/contact.js"></script>
+  <!-- VanillaTilt for 3D card effect -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="js/tilt.js"></script>
+  <script src="js/magnetic.js"></script>
+  <script src="js/palette.js"></script>
+  <script src="js/scramble.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/tab.js"></script>
+  <script src="js/confetti.js"></script>
+</body>
+</html>
